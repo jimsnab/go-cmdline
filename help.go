@@ -80,18 +80,11 @@ func (cl *CommandLine) Help(err error, appName string, args []string) {
 				}
 			}
 
-			// only explain filter mechanism if the help text starts getting long
-			if helpLen/60 >= 10 {
+			// Only explain filters for long help with multiple commands.
+			if len(cl.commands.values) > 1 && helpLen/60 >= 10 {
 
 				// pick the first command's argument for an example
-				sampleArg := ""
-				if len(cl.commands.values) > 0 {
-					for _, cmdName := range cl.commands.order {
-						cmd := cl.commands.values[cmdName]
-						sampleArg = cmd.PrimaryArgSpec.Key
-						break
-					}
-				}
+				sampleArg := cl.commands.order[0]
 
 				cl.helpPrintBlankln()
 
